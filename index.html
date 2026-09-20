@@ -2977,6 +2977,15 @@ async function renderShipmentResult(shipment){
       ]
     );
 
+  const specialInstructions =
+    firstValue(
+      shipment,
+      [
+        "special_instructions",
+        "specialInstructions"
+      ]
+    );
+
   const weight =
     firstValue(
       shipment,
@@ -3174,6 +3183,14 @@ async function renderShipmentResult(shipment){
           <span class="info-label">Description</span>
           <span class="info-value">
             ${escapeHtml(description || "Not available")}
+          </span>
+        </div>
+
+        <div class="shipment-info">
+          <span class="info-icon">📋</span>
+          <span class="info-label">Special Instructions</span>
+          <span class="info-value">
+            ${escapeHtml(specialInstructions || "Not available")}
           </span>
         </div>
 
